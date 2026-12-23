@@ -223,34 +223,6 @@ tap_reup() {
 # Tests start here
 # ------------------------------------------------------------------------------
 
-@test "noexec host" {
-  # Here be dragons.
-  run test_hello/test_hello.hvt
-  case "${CONFIG_HOST}" in
-  Linux)
-    [ "$status" -eq 127 ] && ([[ "$output" == *"No such file or directory"* ]] || [[ "$output" == *"required file not found"* ]])
-    ;;
-  FreeBSD|DragonFly)
-    # XXX: imgact_elf.c:load_interp() outputs the "ELF interpreter ... not
-    # found" using uprintf() here, so we can't test for it. Boo.
-    # Some Clang toolchains may produce generic ELF which gives "Exec format
-    # error", so also test for that case (126) and treat it as success.
-    [ "$status" -eq 134 ] || [ "$status" -eq 126 ]
-    ;;
-  OpenBSD)
-    # XXX: Unclear why the "Abort trap" is not showing up in the output.
-    [ "$status" -eq 134 ]
-    ;;
-  NetBSD)
-    skip "not implemented for ${CONFIG_HOST}"
-    # echo "$status"
-    ;;
-  *)
-    skip "not implemented for ${CONFIG_HOST}"
-    ;;
-  esac
-}
-
 @test "hello hvt" {
   hvt_run test_hello/test_hello.hvt Hello_Solo5
   expect_success

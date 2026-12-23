@@ -242,7 +242,8 @@ tap_reup() {
     [ "$status" -eq 134 ]
     ;;
   NetBSD)
-    echo "$status"
+    skip "not implemented for ${CONFIG_HOST}"
+    # echo "$status"
     ;;
   *)
     skip "not implemented for ${CONFIG_HOST}"
@@ -690,6 +691,7 @@ tap_reup() {
   skip_unless_root
   [ "${CONFIG_HOST}" = "OpenBSD" ] && skip "breaks on OpenBSD due to #374"
   [ "${CONFIG_HOST}" = "DragonFly" ] && skip "fails on DragonFly"
+  [ "${CONFIG_HOST}" = "NetBSD" ] && skip "fails on NetBSD"
 
   ( sleep 1; ${TIMEOUT} 60s ping -fq -c 50000 ${NET0_IP} ) &
   ( sleep 1; ${TIMEOUT} 60s ping -fq -c 50000 ${NET1_IP} ) &

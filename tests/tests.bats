@@ -230,14 +230,14 @@ tap_reup() {
   Linux)
     [ "$status" -eq 127 ] && ([[ "$output" == *"No such file or directory"* ]] || [[ "$output" == *"required file not found"* ]])
     ;;
-  FreeBSD|DragonFly)
+  FreeBSD|DragonFly|NetBSD)
     # XXX: imgact_elf.c:load_interp() outputs the "ELF interpreter ... not
     # found" using uprintf() here, so we can't test for it. Boo.
     # Some Clang toolchains may produce generic ELF which gives "Exec format
     # error", so also test for that case (126) and treat it as success.
     [ "$status" -eq 134 ] || [ "$status" -eq 126 ]
     ;;
-  OpenBSD|NetBSD)
+  OpenBSD)
     # XXX: Unclear why the "Abort trap" is not showing up in the output.
     [ "$status" -eq 134 ]
     ;;

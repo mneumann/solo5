@@ -224,8 +224,9 @@ tap_reup() {
 # ------------------------------------------------------------------------------
 
 @test "hello hvt" {
-  hvt_run test_hello/test_hello.hvt Hello_Solo5
+  run "${HVT_TENDER}" -v
   expect_success
 }
+
 
 

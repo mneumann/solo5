@@ -29,6 +29,7 @@ jobs:
             set -x
             ./configure.sh
             gmake
+            sudo modload nvmm
             nvmmctl identify
             fetch https://builds.robur.coop/job/hello-world/build/86460aba-2731-47e1-8c80-28eea136f79e/f/bin/hello.hvt
             ./tenders/hvt/solo5-hvt hello.hvt
